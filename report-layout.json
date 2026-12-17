@@ -1,0 +1,2417 @@
+{
+  "theme": {
+    "background": "#0B1120",
+    "foreground": "#F2F6FC",
+    "panel": "#141F32",
+    "border": "#26354C",
+    "accent": "#659BFF"
+  },
+  "pages": [
+    {
+      "key": "overview",
+      "name": "Training Overview",
+      "width": 1440,
+      "height": 856,
+      "visuals": [
+        {
+          "type": "textbox",
+          "box": [
+            0,
+            0,
+            184,
+            856
+          ],
+          "text": ""
+        },
+        {
+          "type": "textbox",
+          "box": [
+            19,
+            22,
+            44,
+            47
+          ],
+          "text": "H"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            68,
+            23,
+            105,
+            58
+          ],
+          "text": "Hevy Analytics"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            208,
+            23,
+            492,
+            63
+          ],
+          "text": "Training Overview"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            724,
+            27,
+            270,
+            86
+          ],
+          "field": "Date.Date"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            1008,
+            27,
+            190,
+            86
+          ],
+          "field": "Routine.Routine"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            1212,
+            27,
+            202,
+            86
+          ],
+          "field": "Exercise.Primary Muscle"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            211,
+            82,
+            313,
+            35
+          ],
+          "text": "Training activity within the selected dates"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            123,
+            152,
+            44
+          ],
+          "text": "Training Overview",
+          "target": "overview"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            212,
+            135,
+            229,
+            103
+          ],
+          "title": "Workouts"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            455,
+            135,
+            229,
+            103
+          ],
+          "title": "Avg volume / workout"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            698,
+            135,
+            229,
+            103
+          ],
+          "title": "Working sets / workout"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            941,
+            135,
+            229,
+            103
+          ],
+          "title": "Avg workout duration"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            1184,
+            135,
+            230,
+            103
+          ],
+          "title": "Workouts / week"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            172,
+            152,
+            44
+          ],
+          "text": "Strength",
+          "target": "strength"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            221,
+            152,
+            44
+          ],
+          "text": "Volume & Muscle",
+          "target": "workload"
+        },
+        {
+          "type": "lineChart",
+          "box": [
+            212,
+            257,
+            744,
+            277
+          ],
+          "title": "Training volume over time"
+        },
+        {
+          "type": "clusteredColumnChart",
+          "box": [
+            970,
+            257,
+            444,
+            277
+          ],
+          "title": "Workouts over time"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            270,
+            152,
+            44
+          ],
+          "text": "Exercise",
+          "target": "progression"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            319,
+            152,
+            44
+          ],
+          "text": "Training Habits",
+          "target": "consistency"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            368,
+            152,
+            44
+          ],
+          "text": "Routine Evolution",
+          "target": "routines"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            417,
+            152,
+            44
+          ],
+          "text": "Activity Heatmaps",
+          "target": "heatmaps"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            469,
+            152,
+            42
+          ],
+          "text": "Workout History",
+          "target": "history"
+        },
+        {
+          "type": "clusteredBarChart",
+          "box": [
+            212,
+            551,
+            486,
+            281
+          ],
+          "title": "Training distribution"
+        },
+        {
+          "type": "tableEx",
+          "box": [
+            716,
+            551,
+            698,
+            281
+          ],
+          "title": "Recent workouts"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            694,
+            152,
+            42
+          ],
+          "text": "Clear slicers",
+          "clear": true
+        },
+        {
+          "type": "textbox",
+          "box": [
+            17,
+            763,
+            148,
+            55
+          ],
+          "text": "Fitness data\nLocal data package"
+        }
+      ]
+    },
+    {
+      "key": "strength",
+      "name": "Strength & Progression",
+      "width": 1440,
+      "height": 856,
+      "visuals": [
+        {
+          "type": "textbox",
+          "box": [
+            0,
+            0,
+            184,
+            856
+          ],
+          "text": ""
+        },
+        {
+          "type": "textbox",
+          "box": [
+            19,
+            22,
+            44,
+            47
+          ],
+          "text": "H"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            68,
+            23,
+            105,
+            58
+          ],
+          "text": "Hevy Analytics"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            208,
+            23,
+            427,
+            63
+          ],
+          "text": "Strength & Progression"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            640,
+            27,
+            270,
+            86
+          ],
+          "field": "Date.Date"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            924,
+            27,
+            232,
+            86
+          ],
+          "field": "Routine.Routine"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            1170,
+            27,
+            244,
+            86
+          ],
+          "field": "Exercise.Primary Muscle"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            211,
+            82,
+            427,
+            35
+          ],
+          "text": "Estimated strength, records and change by exercise"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            123,
+            152,
+            44
+          ],
+          "text": "Training Overview",
+          "target": "overview"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            212,
+            135,
+            391,
+            103
+          ],
+          "title": "Exercises benchmarked"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            617,
+            135,
+            391,
+            103
+          ],
+          "title": "Comparable exercises"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            1023,
+            135,
+            391,
+            103
+          ],
+          "title": "New lifetime records"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            172,
+            152,
+            44
+          ],
+          "text": "Strength",
+          "target": "strength"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            221,
+            152,
+            44
+          ],
+          "text": "Volume & Muscle",
+          "target": "workload"
+        },
+        {
+          "type": "clusteredColumnChart",
+          "box": [
+            212,
+            257,
+            730,
+            277
+          ],
+          "title": "Personal records over time"
+        },
+        {
+          "type": "image",
+          "box": [
+            956,
+            257,
+            458,
+            277
+          ],
+          "title": "Strength Progression by Muscle Group"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            270,
+            152,
+            44
+          ],
+          "text": "Exercise",
+          "target": "progression"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            319,
+            152,
+            44
+          ],
+          "text": "Training Habits",
+          "target": "consistency"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            368,
+            152,
+            44
+          ],
+          "text": "Routine Evolution",
+          "target": "routines"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            417,
+            152,
+            44
+          ],
+          "text": "Activity Heatmaps",
+          "target": "heatmaps"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            481,
+            152,
+            42
+          ],
+          "text": "Open exercise"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            469,
+            152,
+            42
+          ],
+          "text": "Workout History",
+          "target": "history"
+        },
+        {
+          "type": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+          "box": [
+            212,
+            551,
+            1202,
+            281
+          ],
+          "title": "Exercise progression ranking"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            694,
+            152,
+            42
+          ],
+          "text": "Clear slicers",
+          "clear": true
+        },
+        {
+          "type": "textbox",
+          "box": [
+            17,
+            763,
+            148,
+            55
+          ],
+          "text": "Fitness data\nLocal data package"
+        }
+      ]
+    },
+    {
+      "key": "workload",
+      "name": "Volume & Muscle Analysis",
+      "width": 1440,
+      "height": 856,
+      "visuals": [
+        {
+          "type": "textbox",
+          "box": [
+            0,
+            0,
+            184,
+            856
+          ],
+          "text": ""
+        },
+        {
+          "type": "textbox",
+          "box": [
+            19,
+            22,
+            44,
+            47
+          ],
+          "text": "H"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            68,
+            23,
+            105,
+            58
+          ],
+          "text": "Hevy Analytics"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            208,
+            24,
+            315,
+            64
+          ],
+          "text": "Volume & Muscle Analysis"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            530,
+            27,
+            296,
+            86
+          ],
+          "field": "Date.Date"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            840,
+            27,
+            167,
+            86
+          ],
+          "field": "Muscle Metric.Metric"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            1021,
+            27,
+            199,
+            86
+          ],
+          "field": "Routine.Routine"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            1234,
+            27,
+            180,
+            86
+          ],
+          "field": "Exercise.Primary Muscle"
+        },
+        {
+          "type": "image",
+          "box": [
+            208,
+            72,
+            306,
+            48
+          ]
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            123,
+            152,
+            44
+          ],
+          "text": "Training Overview",
+          "target": "overview"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            212,
+            135,
+            391,
+            103
+          ],
+          "title": "Current Period volume"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            617,
+            135,
+            391,
+            103
+          ],
+          "title": "Reference Period volume"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            1023,
+            135,
+            391,
+            103
+          ],
+          "title": "Volume change"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            172,
+            152,
+            44
+          ],
+          "text": "Strength",
+          "target": "strength"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            221,
+            152,
+            44
+          ],
+          "text": "Volume & Muscle",
+          "target": "workload"
+        },
+        {
+          "type": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+          "box": [
+            212,
+            257,
+            391,
+            277
+          ],
+          "title": "Muscle workload comparison"
+        },
+        {
+          "type": "image",
+          "box": [
+            617,
+            257,
+            391,
+            277
+          ],
+          "title": "Muscle workload profile"
+        },
+        {
+          "type": "image",
+          "box": [
+            1023,
+            257,
+            391,
+            277
+          ],
+          "title": "Primary muscle map"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            270,
+            152,
+            44
+          ],
+          "text": "Exercise",
+          "target": "progression"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            319,
+            152,
+            44
+          ],
+          "text": "Training Habits",
+          "target": "consistency"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            368,
+            152,
+            44
+          ],
+          "text": "Routine Evolution",
+          "target": "routines"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            417,
+            152,
+            44
+          ],
+          "text": "Activity Heatmaps",
+          "target": "heatmaps"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            469,
+            152,
+            42
+          ],
+          "text": "Workout History",
+          "target": "history"
+        },
+        {
+          "type": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+          "box": [
+            212,
+            551,
+            465,
+            281
+          ],
+          "title": "Muscle training frequency"
+        },
+        {
+          "type": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+          "box": [
+            691,
+            551,
+            723,
+            281
+          ],
+          "title": "Muscle workload breakdown"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            694,
+            152,
+            42
+          ],
+          "text": "Clear slicers",
+          "clear": true
+        },
+        {
+          "type": "textbox",
+          "box": [
+            17,
+            763,
+            148,
+            55
+          ],
+          "text": "Fitness data\nLocal data package"
+        }
+      ]
+    },
+    {
+      "key": "progression",
+      "name": "Exercise Performance",
+      "width": 1440,
+      "height": 856,
+      "visuals": [
+        {
+          "type": "textbox",
+          "box": [
+            0,
+            0,
+            184,
+            856
+          ],
+          "text": ""
+        },
+        {
+          "type": "textbox",
+          "box": [
+            19,
+            22,
+            44,
+            47
+          ],
+          "text": "H"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            68,
+            23,
+            105,
+            58
+          ],
+          "text": "Hevy Analytics"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            208,
+            23,
+            526,
+            63
+          ],
+          "text": "Exercise Performance"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            751,
+            27,
+            270,
+            86
+          ],
+          "field": "Date.Date"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            1035,
+            27,
+            379,
+            86
+          ],
+          "field": "Exercise.Primary Muscle"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            211,
+            82,
+            427,
+            35
+          ],
+          "text": "Session results, workload and set history"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            123,
+            152,
+            44
+          ],
+          "text": "Training Overview",
+          "target": "overview"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            212,
+            135,
+            290,
+            103
+          ],
+          "title": "Latest result"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            516,
+            135,
+            290,
+            103
+          ],
+          "title": "Historical best through range end"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            820,
+            135,
+            290,
+            103
+          ],
+          "title": "Working sessions"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            1124,
+            135,
+            290,
+            103
+          ],
+          "title": "Working sets"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            172,
+            152,
+            44
+          ],
+          "text": "Strength",
+          "target": "strength"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            221,
+            152,
+            44
+          ],
+          "text": "Volume & Muscle",
+          "target": "workload"
+        },
+        {
+          "type": "lineChart",
+          "box": [
+            212,
+            257,
+            730,
+            285
+          ]
+        },
+        {
+          "type": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+          "box": [
+            956,
+            257,
+            458,
+            285
+          ],
+          "title": "Load × reps"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            270,
+            152,
+            44
+          ],
+          "text": "Exercise",
+          "target": "progression"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            319,
+            152,
+            44
+          ],
+          "text": "Training Habits",
+          "target": "consistency"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            368,
+            152,
+            44
+          ],
+          "text": "Routine Evolution",
+          "target": "routines"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            417,
+            152,
+            44
+          ],
+          "text": "Activity Heatmaps",
+          "target": "heatmaps"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            469,
+            152,
+            42
+          ],
+          "text": "Workout History",
+          "target": "history"
+        },
+        {
+          "type": "tableEx",
+          "box": [
+            212,
+            551,
+            1202,
+            281
+          ],
+          "title": "Set history"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            694,
+            152,
+            42
+          ],
+          "text": "Clear slicers",
+          "clear": true
+        },
+        {
+          "type": "textbox",
+          "box": [
+            17,
+            763,
+            148,
+            55
+          ],
+          "text": "Fitness data\nLocal data package"
+        }
+      ]
+    },
+    {
+      "key": "consistency",
+      "name": "Consistency & Training Habits",
+      "width": 1440,
+      "height": 856,
+      "visuals": [
+        {
+          "type": "textbox",
+          "box": [
+            0,
+            0,
+            184,
+            856
+          ],
+          "text": ""
+        },
+        {
+          "type": "textbox",
+          "box": [
+            19,
+            22,
+            44,
+            47
+          ],
+          "text": "H"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            68,
+            23,
+            105,
+            58
+          ],
+          "text": "Hevy Analytics"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            208,
+            23,
+            526,
+            63
+          ],
+          "text": "Consistency & Training Habits"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            751,
+            27,
+            270,
+            86
+          ],
+          "field": "Date.Date"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            1035,
+            27,
+            379,
+            86
+          ],
+          "field": "Routine.Routine"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            211,
+            82,
+            427,
+            35
+          ],
+          "text": "Workout cadence, streaks and routine patterns"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            123,
+            152,
+            44
+          ],
+          "text": "Training Overview",
+          "target": "overview"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            212,
+            135,
+            290,
+            103
+          ],
+          "title": "Active weeks"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            516,
+            135,
+            290,
+            103
+          ],
+          "title": "Current Streak"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            820,
+            135,
+            290,
+            103
+          ],
+          "title": "Longest streak · weeks"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            1124,
+            135,
+            290,
+            103
+          ],
+          "title": "Training Days · Last 28d"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            172,
+            152,
+            44
+          ],
+          "text": "Strength",
+          "target": "strength"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            221,
+            152,
+            44
+          ],
+          "text": "Volume & Muscle",
+          "target": "workload"
+        },
+        {
+          "type": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+          "box": [
+            212,
+            257,
+            1202,
+            270
+          ],
+          "title": "Training calendar"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            270,
+            152,
+            44
+          ],
+          "text": "Exercise",
+          "target": "progression"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            319,
+            152,
+            44
+          ],
+          "text": "Training Habits",
+          "target": "consistency"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            368,
+            152,
+            44
+          ],
+          "text": "Routine Evolution",
+          "target": "routines"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            417,
+            152,
+            44
+          ],
+          "text": "Activity Heatmaps",
+          "target": "heatmaps"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            469,
+            152,
+            42
+          ],
+          "text": "Workout History",
+          "target": "history"
+        },
+        {
+          "type": "lineChart",
+          "box": [
+            212,
+            544,
+            467,
+            288
+          ],
+          "title": "Training frequency"
+        },
+        {
+          "type": "clusteredColumnChart",
+          "box": [
+            693,
+            544,
+            352,
+            288
+          ],
+          "title": "Weekday training rate"
+        },
+        {
+          "type": "clusteredBarChart",
+          "box": [
+            1059,
+            544,
+            355,
+            288
+          ],
+          "title": "Routine frequency"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            694,
+            152,
+            42
+          ],
+          "text": "Clear slicers",
+          "clear": true
+        },
+        {
+          "type": "textbox",
+          "box": [
+            17,
+            763,
+            148,
+            55
+          ],
+          "text": "Fitness data\nLocal data package"
+        }
+      ]
+    },
+    {
+      "key": "routines",
+      "name": "Routine Evolution",
+      "width": 1440,
+      "height": 978,
+      "visuals": [
+        {
+          "type": "textbox",
+          "box": [
+            0,
+            0,
+            184,
+            978
+          ],
+          "text": ""
+        },
+        {
+          "type": "textbox",
+          "box": [
+            19,
+            22,
+            44,
+            47
+          ],
+          "text": "H"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            68,
+            23,
+            105,
+            58
+          ],
+          "text": "Hevy Analytics"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            208,
+            23,
+            342,
+            63
+          ],
+          "text": "Routine Evolution"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            740,
+            27,
+            300,
+            86
+          ],
+          "field": "Date.Date"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            1054,
+            27,
+            360,
+            86
+          ],
+          "field": "Routine.Routine"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            123,
+            152,
+            44
+          ],
+          "text": "Training Overview",
+          "target": "overview"
+        },
+        {
+          "type": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+          "box": [
+            212,
+            257,
+            440,
+            313
+          ],
+          "title": "Routine Workload Evolution"
+        },
+        {
+          "type": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+          "box": [
+            666,
+            257,
+            748,
+            313
+          ],
+          "title": "Exercise rotation"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            172,
+            152,
+            44
+          ],
+          "text": "Strength",
+          "target": "strength"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            221,
+            152,
+            44
+          ],
+          "text": "Volume & Muscle",
+          "target": "workload"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            270,
+            152,
+            44
+          ],
+          "text": "Exercise",
+          "target": "progression"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            319,
+            152,
+            44
+          ],
+          "text": "Training Habits",
+          "target": "consistency"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            368,
+            152,
+            44
+          ],
+          "text": "Routine Evolution",
+          "target": "routines"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            417,
+            152,
+            44
+          ],
+          "text": "Activity Heatmaps",
+          "target": "heatmaps"
+        },
+        {
+          "type": "tableEx",
+          "box": [
+            212,
+            588,
+            1202,
+            366
+          ],
+          "title": "Exercise roles"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            469,
+            152,
+            42
+          ],
+          "text": "Workout History",
+          "target": "history"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            694,
+            152,
+            42
+          ],
+          "text": "Clear slicers",
+          "clear": true
+        },
+        {
+          "type": "textbox",
+          "box": [
+            17,
+            763,
+            148,
+            55
+          ],
+          "text": "Fitness data\nLocal data package"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            211,
+            82,
+            480,
+            35
+          ],
+          "text": "Explore how your workout structure changes over time."
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            212,
+            135,
+            290,
+            103
+          ],
+          "title": "Completed Sessions"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            516,
+            135,
+            290,
+            103
+          ],
+          "title": "Avg Exercises / Session"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            820,
+            135,
+            290,
+            103
+          ],
+          "title": "Avg Working Sets / Session"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            1124,
+            135,
+            290,
+            103
+          ],
+          "title": "Core Exercises"
+        }
+      ]
+    },
+    {
+      "key": "history",
+      "name": "Workout History & Session Analysis",
+      "width": 1440,
+      "height": 948,
+      "visuals": [
+        {
+          "type": "textbox",
+          "box": [
+            0,
+            0,
+            184,
+            948
+          ],
+          "text": ""
+        },
+        {
+          "type": "textbox",
+          "box": [
+            19,
+            22,
+            44,
+            47
+          ],
+          "text": "H"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            68,
+            23,
+            105,
+            58
+          ],
+          "text": "Hevy Analytics"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            208,
+            23,
+            520,
+            66
+          ],
+          "text": "Workout History & Session Analysis"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            738,
+            25,
+            326,
+            82
+          ],
+          "field": "Date.Date"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            1078,
+            25,
+            336,
+            82
+          ],
+          "field": "Routine.Routine"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            123,
+            152,
+            44
+          ],
+          "text": "Training Overview",
+          "target": "overview"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            172,
+            152,
+            44
+          ],
+          "text": "Strength",
+          "target": "strength"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            221,
+            152,
+            44
+          ],
+          "text": "Volume & Muscle",
+          "target": "workload"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            270,
+            152,
+            44
+          ],
+          "text": "Exercise",
+          "target": "progression"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            211,
+            82,
+            500,
+            35
+          ],
+          "text": "Explore individual workouts and compare session performance."
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            212,
+            135,
+            290,
+            103
+          ],
+          "title": "Completed Workouts"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            516,
+            135,
+            290,
+            103
+          ],
+          "title": "Average Workout Duration"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            820,
+            135,
+            290,
+            103
+          ],
+          "title": "Working Sets per Workout"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            1124,
+            135,
+            290,
+            103
+          ],
+          "title": "Average Training Volume per Eligible Workout"
+        },
+        {
+          "type": "tableEx",
+          "box": [
+            212,
+            250,
+            594,
+            333
+          ],
+          "title": "Workout history"
+        },
+        {
+          "type": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+          "box": [
+            820,
+            250,
+            594,
+            250
+          ],
+          "title": "Selected workout vs routine history"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            319,
+            152,
+            44
+          ],
+          "text": "Training Habits",
+          "target": "consistency"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            368,
+            152,
+            44
+          ],
+          "text": "Routine Evolution",
+          "target": "routines"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            417,
+            152,
+            44
+          ],
+          "text": "Activity Heatmaps",
+          "target": "heatmaps"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            470,
+            152,
+            42
+          ],
+          "text": "Workout History",
+          "target": "history"
+        },
+        {
+          "type": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+          "box": [
+            820,
+            512,
+            594,
+            412
+          ],
+          "title": "Selected session"
+        },
+        {
+          "type": "lineChart",
+          "box": [
+            212,
+            595,
+            594,
+            329
+          ],
+          "title": "Session Comparison History"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            694,
+            152,
+            42
+          ],
+          "text": "Clear slicers",
+          "clear": true
+        },
+        {
+          "type": "textbox",
+          "box": [
+            17,
+            763,
+            148,
+            55
+          ],
+          "text": "Fitness data\nLocal data package"
+        }
+      ]
+    },
+    {
+      "key": "heatmaps",
+      "name": "Activity Heatmaps",
+      "width": 1440,
+      "height": 856,
+      "visuals": [
+        {
+          "type": "textbox",
+          "box": [
+            0,
+            0,
+            184,
+            856
+          ],
+          "text": ""
+        },
+        {
+          "type": "textbox",
+          "box": [
+            19,
+            22,
+            44,
+            47
+          ],
+          "text": "H"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            68,
+            23,
+            105,
+            58
+          ],
+          "text": "Hevy Analytics"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            208,
+            23,
+            455,
+            63
+          ],
+          "text": "Activity Heatmaps"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            836,
+            27,
+            232,
+            86
+          ],
+          "field": "Heatmap Year.Year"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            1082,
+            27,
+            332,
+            86
+          ],
+          "field": "Routine.Routine"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            211,
+            82,
+            510,
+            35
+          ],
+          "text": "Independent history · ending year and the two preceding years"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            123,
+            152,
+            44
+          ],
+          "text": "Training Overview",
+          "target": "overview"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            212,
+            125,
+            290,
+            83
+          ],
+          "title": "Workouts"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            516,
+            125,
+            290,
+            83
+          ],
+          "title": "Active days"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            820,
+            125,
+            290,
+            83
+          ],
+          "title": "Training Day Rate"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            1124,
+            125,
+            290,
+            83
+          ],
+          "title": "Training hours"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            172,
+            152,
+            44
+          ],
+          "text": "Strength",
+          "target": "strength"
+        },
+        {
+          "type": "image",
+          "box": [
+            212,
+            218,
+            1202,
+            161
+          ]
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            221,
+            152,
+            44
+          ],
+          "text": "Volume & Muscle",
+          "target": "workload"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            270,
+            152,
+            44
+          ],
+          "text": "Exercise",
+          "target": "progression"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            319,
+            152,
+            44
+          ],
+          "text": "Training Habits",
+          "target": "consistency"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            368,
+            152,
+            44
+          ],
+          "text": "Routine Evolution",
+          "target": "routines"
+        },
+        {
+          "type": "image",
+          "box": [
+            212,
+            389,
+            1202,
+            142
+          ]
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            417,
+            152,
+            44
+          ],
+          "text": "Activity Heatmaps",
+          "target": "heatmaps"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            469,
+            152,
+            42
+          ],
+          "text": "Workout History",
+          "target": "history"
+        },
+        {
+          "type": "image",
+          "box": [
+            212,
+            539,
+            1202,
+            142
+          ]
+        },
+        {
+          "type": "image",
+          "box": [
+            212,
+            689,
+            1202,
+            142
+          ]
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            694,
+            152,
+            42
+          ],
+          "text": "Clear slicers",
+          "clear": true
+        },
+        {
+          "type": "textbox",
+          "box": [
+            17,
+            763,
+            148,
+            55
+          ],
+          "text": "Fitness data\nLocal data package"
+        }
+      ]
+    },
+    {
+      "key": "detail",
+      "name": "Exercise Drill-through",
+      "width": 1440,
+      "height": 856,
+      "visuals": [
+        {
+          "type": "textbox",
+          "box": [
+            0,
+            0,
+            184,
+            856
+          ],
+          "text": ""
+        },
+        {
+          "type": "textbox",
+          "box": [
+            19,
+            22,
+            44,
+            47
+          ],
+          "text": "H"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            68,
+            23,
+            105,
+            58
+          ],
+          "text": "Hevy Analytics"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            208,
+            23,
+            526,
+            63
+          ],
+          "text": "Exercise Detail"
+        },
+        {
+          "type": "slicer",
+          "box": [
+            751,
+            27,
+            270,
+            86
+          ],
+          "field": "Date.Date"
+        },
+        {
+          "type": "textbox",
+          "box": [
+            211,
+            82,
+            427,
+            35
+          ],
+          "text": "Session history for the selected exercise"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            123,
+            152,
+            44
+          ],
+          "text": "Training Overview",
+          "target": "overview"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            212,
+            135,
+            290,
+            103
+          ],
+          "title": "Latest result"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            516,
+            135,
+            290,
+            103
+          ],
+          "title": "Historical best through range end"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            820,
+            135,
+            290,
+            103
+          ],
+          "title": "Working sessions"
+        },
+        {
+          "type": "cardVisual",
+          "box": [
+            1124,
+            135,
+            290,
+            103
+          ],
+          "title": "Working sets"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            172,
+            152,
+            44
+          ],
+          "text": "Strength",
+          "target": "strength"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            221,
+            152,
+            44
+          ],
+          "text": "Volume & Muscle",
+          "target": "workload"
+        },
+        {
+          "type": "lineChart",
+          "box": [
+            212,
+            257,
+            730,
+            285
+          ]
+        },
+        {
+          "type": "htmlContent443BE3AD55E043BF878BED274D3A6865",
+          "box": [
+            956,
+            257,
+            458,
+            285
+          ],
+          "title": "Load × reps"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            270,
+            152,
+            44
+          ],
+          "text": "Exercise",
+          "target": "progression"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            319,
+            152,
+            44
+          ],
+          "text": "Training Habits",
+          "target": "consistency"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            368,
+            152,
+            44
+          ],
+          "text": "Routine Evolution",
+          "target": "routines"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            417,
+            152,
+            44
+          ],
+          "text": "Activity Heatmaps",
+          "target": "heatmaps"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            481,
+            152,
+            42
+          ],
+          "text": "Back to source"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            531,
+            152,
+            42
+          ],
+          "text": "Workout History",
+          "target": "history"
+        },
+        {
+          "type": "tableEx",
+          "box": [
+            212,
+            551,
+            1202,
+            281
+          ],
+          "title": "Set history"
+        },
+        {
+          "type": "actionButton",
+          "box": [
+            16,
+            694,
+            152,
+            42
+          ],
+          "text": "Clear slicers",
+          "clear": true
+        },
+        {
+          "type": "textbox",
+          "box": [
+            17,
+            763,
+            148,
+            55
+          ],
+          "text": "Fitness data\nLocal data package"
+        }
+      ]
+    }
+  ]
+}
