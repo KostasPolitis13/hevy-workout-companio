@@ -1,9 +1,12 @@
+// Largest page size the Hevy API documents for each collection; fewer pages means fewer rate-limited requests.
+const pageSizes = { workouts: 10, exercise_templates: 100 };
+
 export async function fetchHevyCollection(resource, key, getToken, { optional = false, request = fetch } = {}) {
   const entries = new Map();
   let pageCount = 1;
   for (let page = 1; page <= pageCount; page++) {
     const url = new URL(resource, 'https://api.hevyapp.com/v1/');
-    url.search = new URLSearchParams({ page, pageSize: 10 });
+    url.search = new URLSearchParams({ page, pageSize: pageSizes[resource] ?? 10 });
     const response = await request(url, {
       headers: { Authorization: `Bearer ${await getToken()}` },
       signal: AbortSignal.timeout(10000),
