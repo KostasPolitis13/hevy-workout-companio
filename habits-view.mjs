@@ -1,10 +1,10 @@
-import { DAY_MS, formatDate } from './dates.mjs';
+import { formatDate, formatMonthRange, nextPeriod, periodStart } from './dates.mjs';
 import { analyticalTooltip, detailAttributes, previewCount, workoutDetail } from './tooltip-content.mjs';
 import { formatVolume } from './volume-format.mjs';
 import { kpiPeriod } from './kpi-info.mjs';
 
 export const habitsMethods = new Map([
-  ['Training calendar','Shows workout counts on each date under the current filters. Gray means none, blue means one, teal means two or more, and blank dates fall outside the selected range. Colours encode activity counts.'],
+  ['Training calendar','Shows workout counts on each date under the current filters, three calendar months at a time. Gray means none, blue means one, teal means two or more, and blank dates fall outside the selected range. Colours encode activity counts. The latest months in the selected dates appear first. Previous and Next move three months through the selected dates and Latest returns to the most recent months. Navigation changes only this calendar: the selected dates, KPIs and other charts stay the same. Applying new dates returns the calendar to its latest months.'],
   ['Training frequency','Each point is workouts per week averaged over the 28 days ending on that week’s Sunday or the selected end date, whichever comes first. The window can extend before the selected start date. Weeks start on Monday. Points require sufficient imported history.'],
   ['Weekday training rate','For each weekday, divide dates with at least one matching workout by all occurrences of that weekday in the selected dates. Routine and other workout filters affect the numerator. Each date counts once.'],
   ['Routine frequency','Bar length is the number of workouts in the selected dates. Workouts are grouped by their recorded routine ID. Workouts without a routine ID are grouped as Unlinked workouts. Every routine stays visible so the Routine filter highlights its routine against the others; shares use all routines.'],
@@ -50,14 +50,8 @@ export function trainingHabits(input, helpers) {
     ? filtered.filter(({day})=>day>=cutoff-27&&day<=cutoff) : null;
   const recent = trailing(end);
   const weekdays = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
-  const monthDate = new Date(dateKey(end));
-  const panels = [];
-  for (let offset=2;offset>=0;offset--) {
-    const first = new Date(Date.UTC(monthDate.getUTCFullYear(),monthDate.getUTCMonth()-offset,1));
-    const next = new Date(Date.UTC(first.getUTCFullYear(),first.getUTCMonth()+1,1));
-    const from = first.getTime()/DAY_MS;
-    const last = next.getTime()/DAY_MS-1;
-    if (last<start) continue;
+  const monthPanel = (from) => {
+    const last = nextPeriod(from,'month')-1;
     const title = formatDate(from,'long-month');
     const cells = Array.from({length:last-week(from)+1},(_,i)=>{
       const day = week(from)+i;
@@ -75,11 +69,24 @@ export function trainingHabits(input, helpers) {
       ]))+previewCount(5,count,'most recent sessions first')+'<p>Select this day to view all workouts.</p>',escape):escape(compact);
       return `<button type="button" class="habits-day" data-count="${Math.min(count,2)}" ${detailAttributes(explorer(date,'Training calendar',rows),escape)} ${trigger(compact,details)}>${day-from+1}</button>`;
     });
-    panels.push(`<div class="habits-month"><h4>${title}</h4>
-<div class="habits-days">${['Mo','Tu','We','Th','Fr','Sa','Su'].map((day)=>`<strong>${day}</strong>`).join('')}${cells.join('')}</div></div>`);
-  }
-  const calendar = `<div class="habits-calendar">${panels.join('')}</div>
+    return `<div class="habits-month"><h4>${title}</h4>
+<div class="habits-days">${['Mo','Tu','We','Th','Fr','Sa','Su'].map((day)=>`<strong>${day}</strong>`).join('')}${cells.join('')}</div></div>`;
+  };
+  // Every month in the selected dates, grouped into three-month windows counted back from the end month.
+  // The earliest window may hold fewer months. Window 0 (latest) is shown first; the browser pages through the rest.
+  const months = [];
+  for (let month=periodStart(start,'month'); month<=end; month=nextPeriod(month,'month')) months.push(month);
+  const windows = [];
+  for (let index=months.length; index>0; index-=3) windows.push(months.slice(Math.max(0,index-3),index));
+  const windowLabel = (group)=>formatMonthRange(group[0],group.at(-1));
+  const calendar = `<div class="habits-calendar">${windows.map((group,index)=>
+    `<div class="habits-window" data-calendar-window="${index}" data-label="${escape(windowLabel(group))}"${index?' hidden':''}>${group.map(monthPanel).join('')}</div>`).join('')}</div>
 <p class="habits-key">Gray = no workout · Blue = one · Teal = multiple · Blank = outside range</p>`;
+  const calendarNav = windows.length ? `<div class="habits-nav" data-calendar-nav data-calendar-range="${start}-${end}" role="group" aria-label="Training calendar months">
+<button type="button" class="habits-nav-step" data-calendar-step="1" aria-label="Show the previous three months"${windows.length>1?'':' disabled'}>‹ Previous</button>
+<span class="habits-nav-label" data-calendar-label aria-live="polite">${escape(windowLabel(windows[0]))}</span>
+<button type="button" class="habits-nav-step" data-calendar-step="-1" aria-label="Show the next three months" disabled>Next ›</button>
+<button type="button" class="habits-nav-step" data-calendar-latest aria-label="Show the latest three months" disabled>Latest</button></div>` : '';
   const frequency = chart(weeks.map((day)=>{
     const cutoff = Math.min(end,day+6);
     const rows = trailing(cutoff);
@@ -127,5 +134,5 @@ export function trainingHabits(input, helpers) {
   return { activeRate:active.size/weeks.length, activeWeeks:active.size, totalWeeks:weeks.length, streak, longest,
     currentStreak:streakDetails(streak,week(end)),longestStreak:streakDetails(longest,longestEnd),
     currentRate:recentDays==null?null:recentDays/28, recentDays,
-    calendar:calendar+sources.join(''), frequency, rate, routineChart };
+    calendar:calendar+sources.join(''), calendarNav, frequency, rate, routineChart };
 }

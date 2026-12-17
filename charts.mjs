@@ -507,6 +507,34 @@ function revealHighlightedMuscle() {
 }
 
 revealHighlightedMuscle();
+// Training calendar: page through the selected dates three months at a time. Only the visible window changes;
+// filters and the URL stay as they are. The window survives other filter changes but resets when the dates change.
+let calendarView = { range:'', offset:0 };
+function showCalendarWindow(nav, offset) {
+  const visual = nav.closest('[data-report-result]') ?? nav.parentElement;
+  const windows = [...visual.querySelectorAll('[data-calendar-window]')];
+  if (!windows.length) return;
+  offset = Math.max(0, Math.min(windows.length-1, offset));
+  calendarView = { range:nav.dataset.calendarRange, offset };
+  windows.forEach((item, index) => { item.hidden = index !== offset; });
+  nav.querySelector('[data-calendar-label]').textContent = windows[offset].dataset.label;
+  nav.querySelector('[data-calendar-step="1"]').disabled = offset >= windows.length-1;
+  nav.querySelector('[data-calendar-step="-1"]').disabled = offset === 0;
+  nav.querySelector('[data-calendar-latest]').disabled = offset === 0;
+}
+function bindCalendar(root) {
+  const nav = root?.querySelector('[data-calendar-nav]');
+  if (nav) showCalendarWindow(nav, nav.dataset.calendarRange === calendarView.range ? calendarView.offset : 0);
+}
+document.addEventListener('click', (event) => {
+  const control = event.target.closest('[data-calendar-step],[data-calendar-latest]');
+  if (!control || control.disabled) return;
+  const nav = control.closest('[data-calendar-nav]');
+  hideChartTooltip();
+  showCalendarWindow(nav, control.hasAttribute('data-calendar-latest') ? 0 : calendarView.offset + Number(control.dataset.calendarStep));
+  if (control.disabled) nav.querySelector('[data-calendar-step]:not(:disabled)')?.focus();
+});
+bindCalendar(document);
 let rankingQuery = '';
 let rankingOrder = 'change';
 
@@ -588,6 +616,7 @@ async function updateReport(url, recordHistory) {
       });
     });
     observer = bindCharts(form);
+    bindCalendar(form);
     revealHighlightedMuscle();
     updateRanking();
     shell.scrollLeft = scrollLeft;

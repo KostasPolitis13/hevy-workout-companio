@@ -227,6 +227,7 @@ main:has(.pbi-shell)>details { padding:0 1rem 1rem; }
 .pbi-overview .pbi-card h3 { font-size:13px; color:#a0b1c9; }
 .pbi-overview .pbi-callout { display:flex; align-items:center; min-height:39px; margin-top:auto; padding:0 14px; height:57px; background:#0d1321; border-radius:9px; font-size:34px; font-weight:650; }
 .pbi-overview .pbi-card:has(.overview-caption) .pbi-callout { height:39px; }
+@media (max-width:680px) { .pbi-overview .pbi-callout { font-size:clamp(20px,6vw,34px); white-space:nowrap; } }
 .pbi-overview .overview-teal { color:#4dd8c7; }
 .pbi-overview .overview-blue { color:#659bff; }
 .overview-caption { margin:0; color:#a0b1c9; line-height:1.4; font-size:12px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
@@ -396,6 +397,14 @@ main:has(.pbi-shell)>details { padding:0 1rem 1rem; }
 .exercise-heat td button[data-level="4"] { color:#0b1724; background:#3ab1ab; }
 .exercise-heat p { margin:5px 0 0 4px; color:#aabbd1; font-size:11px; }
 .habits-calendar { display:grid; grid-template-columns:repeat(3,minmax(0,300px)); gap:26px; padding:13px 10px 0; }
+.habits-window { display:contents; }
+.habits-window[hidden] { display:none; }
+.habits-nav { display:inline-flex; align-items:center; gap:6px; }
+.habits-nav-step { min-height:27px; padding:2px 9px; border:1px solid #384d69; border-radius:999px; background:#18273c; color:#d5e2f5; font-size:11px; line-height:1.2; white-space:nowrap; }
+.habits-nav-step:not(:disabled):hover { border-color:#8aa7cd; }
+.habits-nav-step:disabled { opacity:.45; cursor:default; }
+.habits-nav-step:focus-visible { outline:2px solid #659bff; outline-offset:1px; }
+.habits-nav-label { min-width:176px; text-align:center; color:#e7eef8; font-size:12px; font-weight:650; white-space:nowrap; }
 .habits-month h4 { font-size:12px; margin:0 0 3px; }
 .habits-days { display:grid; grid-template-columns:repeat(7,minmax(0,1fr)); gap:3px; text-align:center; font-size:12px; }
 .habits-days strong { text-align:left; padding-left:3px; }

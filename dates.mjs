@@ -9,6 +9,7 @@ const english = (options) => new Intl.DateTimeFormat('en-GB',{...options,timeZon
 const dayLabel = english({day:'2-digit',month:'short',year:'numeric'});
 const monthLabel = english({month:'short',year:'numeric'});
 const longMonthLabel = english({month:'long',year:'numeric'});
+const monthName = english({month:'long'});
 const abbreviateSeptember = (value) => value.replace(/\bSept\b/g,'Sep');
 
 export const dateKey = (day) => new Date(day*DAY_MS).toISOString().slice(0,10);
@@ -38,6 +39,13 @@ export function formatDate(value, grain='day') {
   if(grain==='month')return abbreviateSeptember(monthLabel.format(date));
   if(grain==='long-month')return longMonthLabel.format(date);
   return abbreviateSeptember(dayLabel.format(date));
+}
+
+// Names a span of whole calendar months, e.g. "October – December 2026" or "December 2025 – February 2026".
+export function formatMonthRange(first,last) {
+  const [from,to]=[first,last].map((day)=>new Date(day*DAY_MS));
+  if(from.getUTCFullYear()===to.getUTCFullYear()&&from.getUTCMonth()===to.getUTCMonth())return longMonthLabel.format(from);
+  return (from.getUTCFullYear()===to.getUTCFullYear()?monthName.format(from):longMonthLabel.format(from))+' – '+longMonthLabel.format(to);
 }
 
 export function chartDate(label,grain) {

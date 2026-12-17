@@ -110,7 +110,7 @@ export function reportView(input, h) {
     ['Training distribution', 'Working sets by primary muscle group'],
     ['Recent workouts', 'Newest first · duration is for the full session'],
     ['Personal records over time', 'New lifetime estimated 1RM records · initial benchmarks excluded'],
-    ['Training calendar','Latest three selected months · weeks start Monday'],
+    ['Training calendar','Three months at a time within the selected dates · weeks start Monday'],
     ['Training frequency','Workouts per week · trailing four weeks'],
     ['Weekday training rate','Share of occurrences with a workout'],
     ['Routine frequency','Workouts grouped by routine'],
@@ -137,6 +137,7 @@ export function reportView(input, h) {
   const routineContext = routineOptions.get(routine) ?? (routine==='__unlinked'?'Unlinked workouts':'All routines');
   let kpiContext = [kpiPeriod(start,end),routineContext,muscle?muscleLabel(muscle):''].filter(Boolean).join(' · ');
   let kpis = {};
+  let calendarNav = '';
   const card = (title, value, suffix = '') => put(title, `<strong class="pbi-callout">${format(value)}${value == null ? '' : suffix}</strong>`);
 
   if (overview) {
@@ -446,6 +447,7 @@ export function reportView(input, h) {
     card('Longest streak · weeks',result.longest);
     put('Training Days · Last 28d', `<strong class="pbi-callout">${prep(result.currentRate)}</strong>`);
     put('Training calendar',result.calendar);
+    calendarNav = result.calendarNav;
     put('Training frequency',result.frequency);
     put('Weekday training rate',result.rate);
     put('Routine frequency',result.routineChart);
@@ -553,6 +555,7 @@ export function reportView(input, h) {
         ${detailId==='overview-volume'?`<div class="date-grain">${grainControl}</div>`:''}
         ${detailId==='exercise-trend'?`<div class="exercise-chart-options">${performanceControls}</div>`:''}
         ${detailId==='routine-workload'?`<div class="date-grain report-visual-control">${routineControls}</div>`:''}
+        ${detailId==='habits-calendar'?calendarNav:''}
         ${detailId==='history-session-trend'?`<div class="date-grain report-visual-control">${sessionMetricControl}</div>`:''}
         ${detailControl(detailId,heading)}</div></div>` : routinesPage&&title==='Exercise roles'?`<div class="chart-header">${headingMarkup}<div class="date-grain report-visual-control">${roleControls}</div></div>`:
         historyPage&&title==='Workout history'?`<div class="chart-header">${headingMarkup}<div class="chart-header-controls date-grain report-visual-control">${historyControls}</div></div>`:headingMarkup;
