@@ -4,7 +4,7 @@ import { readFile } from 'node:fs/promises';
 import { dashboard } from './dashboard.mjs';
 import { appConfig, hevySessions } from './hevy-auth.mjs';
 
-import { demoWorkouts } from './demo.mjs';
+import { demoParams, demoWorkouts } from './demo.mjs';
 import { connectForm, informationPage, landing, links, productName, reportNavigation } from './welcome.mjs';
 
 const welcomeCss = await readFile(new URL('./welcome.css',import.meta.url),'utf8');
@@ -629,7 +629,7 @@ export function createAppServer(config, {request, now, catalog = {}} = {}) {
       if (url.pathname !== '/') return page(response,'<p>Page unavailable.</p>',404);
       if (url.searchParams.get('demo') === '1') {
         return page(response,reportNavigation({demo:true,connected:Boolean(session?.tokens),available:Boolean(config.clientId)})+
-          dashboard(demoWorkouts(),url.searchParams,'Demo'));
+          dashboard(demoWorkouts(),demoParams(url.searchParams),'Demo'));
       }
       if (!session?.tokens || url.searchParams.get('welcome') === '1') {
         const notices = new Map([
