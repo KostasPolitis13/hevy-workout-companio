@@ -573,6 +573,12 @@ export function createAppServer(config, {request, now, catalog = {}} = {}) {
     response.setHeader('Referrer-Policy', 'same-origin');
     response.setHeader('Content-Security-Policy', "default-src 'none'; connect-src 'self'; script-src 'self'; style-src 'unsafe-inline'; form-action 'self' https://hevy.com; frame-ancestors 'none'");
     if (config.secure) response.setHeader('Strict-Transport-Security', 'max-age=31536000');
+    // The provider's internal health probe may address the instance by port or private host. Answer it
+    // before the public Host check: it reads no cookies, calls no provider and returns only ok.
+    if (request.url === '/healthz' && ['GET','HEAD'].includes(request.method)) {
+      response.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});
+      return response.end(request.method === 'HEAD' ? undefined : 'ok\n');
+    }
     if (request.headers.host !== config.authority || !request.url?.startsWith('/') || request.url.startsWith('//')) {
       return page(response, '<p>Open the app using its configured address.</p>', 400);
     }
@@ -580,10 +586,6 @@ export function createAppServer(config, {request, now, catalog = {}} = {}) {
     try {
       const url = new URL(request.url,config.origin);
       if (url.origin !== config.origin) return page(response,'<p>Invalid request.</p>',400);
-      if (url.pathname === '/healthz' && ['GET','HEAD'].includes(request.method)) {
-        response.writeHead(200,{'Content-Type':'text/plain; charset=utf-8'});
-        return response.end(request.method === 'HEAD' ? undefined : 'ok\n');
-      }
       if (request.method === 'POST' && url.pathname === '/connect' && config.clientId) {
         if (request.headers.origin !== config.origin) return page(response,'<p>Invalid origin.</p>',403);
         const flow = sessions.begin(session);
