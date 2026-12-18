@@ -256,6 +256,14 @@ main:has(.pbi-shell)>details { padding:0 1rem 1rem; }
 .overview-tooltip > strong { color:#e7edf7; font-size:.9rem; }
 .overview-tooltip .table-wrap { max-height:none; overflow:visible; }
 .overview-tooltip th,.overview-tooltip td { background:transparent; }
+.routine-context-title { margin-bottom:0 !important; color:#e7edf7; font-weight:650; }
+.routine-context-legend { display:flex; align-items:center; gap:.4rem; color:#b9c7da; }
+.routine-context-legend i { flex:none; width:10px; height:10px; border-radius:2px; background:#20395f; box-shadow:inset 3px 0 #4dd8c7; }
+.record-tooltip .routine-context :is(th,td):first-child { overflow-wrap:break-word; word-break:normal; }
+.record-tooltip .routine-context :is(th,td):not(:first-child) { white-space:nowrap !important; overflow-wrap:normal; font-variant-numeric:tabular-nums; width:1%; }
+.record-tooltip .routine-context tr[data-match] td { background:#20395f; color:#e7fbf9; font-weight:650; }
+.record-tooltip .routine-context tr[data-match] td:first-child { box-shadow:inset 3px 0 #4dd8c7; }
+@media (max-width:680px) { .record-tooltip .routine-context :is(th,td) { padding:.25rem .3rem; } }
 .overview-muscle-track { display:flex; align-items:center; border-right:1px solid #29384f; background:repeating-linear-gradient(to right,#29384f 0 1px,transparent 1px var(--step)); }
 .overview-muscle-track i { height:10px; background:#659bff; }
 .overview-muscle-row[data-highlight="muted"] .overview-muscle-track i { opacity:.38; }

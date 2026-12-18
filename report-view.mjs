@@ -152,7 +152,12 @@ export function reportView(input, h) {
     overviewCard('Workouts / week', latest.workouts * 7 / days, 1);
     const grain = DATE_GRAINS.includes(params.get('grain')) ? params.get('grain') : 'month';
     const observed = groups(focus, ({day})=>periodStart(day,grain));
-    const points = overviewIntervals({start,end,grain,workouts,observed},{periodStart,dateKey,metrics,groups,routineKey,
+    const routineMatch = (row)=>!routine || (routine==='__unlinked' ? !routineKey(row) : routineKey(row)===routine);
+    const muscleMatch = (row)=>!muscle || (row.exercises??[]).some((item)=>(item.primaryMuscle||'unclassified')===muscle);
+    const context = {observed:groups(workouts.filter(({day})=>day>=start&&day<=end),({day})=>periodStart(day,grain)),
+      active:Boolean(routine||muscle),matches:(row)=>routineMatch(row)&&muscleMatch(row),
+      label:[routine?routineContext:'',muscle?muscleLabel(muscle):''].filter(Boolean).join(' · ')};
+    const points = overviewIntervals({start,end,grain,workouts,observed,context},{periodStart,dateKey,metrics,groups,routineKey,
       routineLabel:(key)=>routineOptions.get(key)??'Unlinked workouts',escape,table,format,ratio,workoutTitle,
       workoutHref});
     grainControl = select('grain','Group charts by',DATE_GRAINS.map((key)=>[key,key[0].toUpperCase()+key.slice(1)]),grain)

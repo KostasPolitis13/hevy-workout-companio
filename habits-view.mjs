@@ -7,7 +7,7 @@ export const habitsMethods = new Map([
   ['Training calendar','Shows workout counts on each date under the current filters, three calendar months at a time. Gray means none, blue means one, teal means two or more, and blank dates fall outside the selected range. Colours encode activity counts. The latest months in the selected dates appear first. Previous and Next move three months through the selected dates and Latest returns to the most recent months. Navigation changes only this calendar: the selected dates, KPIs and other charts stay the same. Applying new dates returns the calendar to its latest months.'],
   ['Training frequency','Each point is workouts per week averaged over the 28 days ending on that week’s Sunday or the selected end date, whichever comes first. The window can extend before the selected start date. Weeks start on Monday. Points require sufficient imported history.'],
   ['Weekday training rate','For each weekday, divide dates with at least one matching workout by all occurrences of that weekday in the selected dates. Routine and other workout filters affect the numerator. Each date counts once.'],
-  ['Routine frequency','Bar length is the number of workouts in the selected dates. Workouts are grouped by their recorded routine ID. Workouts without a routine ID are grouped as Unlinked workouts. Every routine stays visible so the Routine filter highlights its routine against the others; shares use all routines.'],
+  ['Routine frequency','Bar length is the number of workouts in the selected dates. Workouts are grouped by their recorded routine ID. Workouts without a routine ID are grouped as Unlinked workouts. Every routine stays visible: the Routine and Primary muscle filters highlight routines with at least one matching workout in the selected dates, and shares use all routines.'],
 ]);
 
 export function trainingHabits(input, helpers) {
@@ -108,10 +108,12 @@ export function trainingHabits(input, helpers) {
       ['Dates with a workout',trained.length],['Eligible dates',available.length],['Training rate',number(focus,'%')],
     ],breakdown(sessions),escape)};
   }), 'Weekday training rate','columns','%','habits-weekdays');
-  // Routine frequency keeps all routines in the date scope and highlights the Routine filter selection.
+  // Routine frequency keeps all routines in the date scope. The Routine and Primary muscle filters highlight
+  // routines with at least one matching workout instead of removing the others, so shares keep their context.
   const muscleScope = (row)=>!input.muscle||(row.exercises??[]).some((item)=>(item.primaryMuscle||'unclassified')===input.muscle);
-  const scope = workouts.filter(({day})=>day>=start&&day<=end).filter(muscleScope);
+  const scope = workouts.filter(({day})=>day>=start&&day<=end);
   const selectedRoutine = input.routine ? (input.routine==='__unlinked'?'':input.routine) : null;
+  const filtering = selectedRoutine!=null || Boolean(input.muscle);
   const routines = routineCounts(scope);
   const peak = routines[0]?.count ?? 0;
   const tick = peak >= 12 ? 10 : peak >= 5 ? 2 : 1;
@@ -125,7 +127,8 @@ export function trainingHabits(input, helpers) {
     ['Average working sets',number(stats.sets==null?null:stats.sets/count)],['First date',formatDate(sessions.at(-1).day)],
     ['Latest date',formatDate(sessions[0].day)],
   ],'',escape);
-  const emphasis = selectedRoutine==null ? '' : key===selectedRoutine ? ' data-context-selected aria-current="true"' : ' data-context-muted';
+  const selected = (selectedRoutine==null || key===selectedRoutine) && sessions.some(muscleScope);
+  const emphasis = !filtering ? '' : selected ? ' data-context-selected aria-current="true"' : ' data-context-muted';
   return `<button type="button" class="habits-routine"${emphasis} ${detailAttributes(explorer(label,kpiPeriod(start,end),sessions),escape)} ${trigger(compact,details)}>
 <span>${escape(label)}</span><span class="habits-routine-track" aria-hidden="true" style="--step:${100*tick/scale}%"><i style="width:${100*count/scale}%"></i></span></button>`;
 }).join('')}</div>
