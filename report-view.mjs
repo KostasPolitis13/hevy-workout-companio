@@ -1,6 +1,7 @@
 import layout from './report-layout.json' with { type: 'json' };
 import { estimateOneRepMax, strengthAnalysis } from './strength.mjs';
 import { overviewIntervals } from './overview-tooltips.mjs';
+import { barAxis } from './axis-scale.mjs';
 import { analyticalTooltip, analyticsLink, detailAttributes, previewCount } from './tooltip-content.mjs';
 import { formatSignedVolume, formatVolume } from './volume-format.mjs';
 import { exerciseMethods, exercisePerformance } from './exercise-performance.mjs';
@@ -172,9 +173,8 @@ export function reportView(input, h) {
     const musclesBySets = [...muscleStats(distributionWorkouts)].filter(([, stats]) => stats.sets > 0).sort((a,b) => b[1].sets - a[1].sets);
     const distributionTotal = sum(musclesBySets.map(([,stats])=>stats.sets));
     const peak = musclesBySets[0]?.[1].sets ?? 0;
-    const tick = peak > 180 ? 100 : peak > 45 ? 25 : peak > 15 ? 10 : 5;
-    const axisMax = Math.ceil(peak / tick) * tick || tick;
-    put('Training distribution', musclesBySets.length ? `<div class="overview-muscles"><div class="overview-muscle-rows">${musclesBySets.map(([key, stats],index) => {
+    const scale = barAxis(peak);
+    put('Training distribution', musclesBySets.length ? `<div class="overview-muscles" ${scale.scope}><div class="overview-muscle-rows">${musclesBySets.map(([key, stats],index) => {
       const share = 100*stats.sets/distributionTotal;
       const label = muscleLabel(key);
       const shareLabel = share < .1 ? '<0.1%' : format(share)+'%';
@@ -190,11 +190,10 @@ export function reportView(input, h) {
         ['Workouts',stats.sessions.size],['Exercises',exercises.length],
       ],details+'<p class="kpi-method">Share uses all primary muscles in the selected dates and routine.</p>',escape);
       const highlight = !muscle ? '' : key===muscle ? ' data-highlight="selected"' : ' data-highlight="muted"';
-      return `<button type="button" class="overview-muscle-row"${highlight} ${detailAttributes({title:label,context,columns,rows},escape)} data-chart-tooltip data-compact-tooltip="${escape(label+' · '+format(stats.sets)+' working sets · '+shareLabel+' of total')}" aria-describedby="overview-muscle-${index}"><span>${escape(label)}</span><span class="overview-muscle-track" aria-hidden="true" style="--step:${100*tick/axisMax}%"><i style="width:${100*stats.sets/axisMax}%"></i></span></button>
+      return `<button type="button" class="overview-muscle-row"${highlight} ${detailAttributes({title:label,context,columns,rows},escape)} data-chart-tooltip data-compact-tooltip="${escape(label+' · '+format(stats.sets)+' working sets · '+shareLabel+' of total')}" aria-describedby="overview-muscle-${index}"><span>${escape(label)}</span><span class="overview-muscle-track" aria-hidden="true"><i ${scale.bar(stats.sets)}></i></span></button>
       <div hidden id="overview-muscle-${index}">${tooltip}</div>`;
     }).join('')}</div>
-<div class="overview-muscle-axis">${Array.from({ length: axisMax / tick + 1 }, (_, index) =>
-    `<span style="left:${100*index*tick/axisMax}%">${reportNumber(index*tick)}</span>`).join('')}</div></div>` : '');
+${scale.axis('overview-muscle-axis')}</div>` : '');
     put('Recent workouts', table(['Started', 'Workout', 'Duration', 'Working sets', 'Volume'], focus.map((row) => {
       const stats = metrics([row]);
       const overviewReturn = new URLSearchParams({start:dateKey(start),end:dateKey(end),routine,muscle,grain}).toString();

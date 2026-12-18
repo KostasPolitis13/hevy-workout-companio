@@ -8,7 +8,7 @@ import { demoParams, demoWorkouts } from './demo.mjs';
 import { connectForm, informationPage, landing, links, productName, reportNavigation } from './welcome.mjs';
 
 const welcomeCss = await readFile(new URL('./welcome.css',import.meta.url),'utf8');
-const browserScripts = new Map(await Promise.all(['onboarding.mjs','charts.mjs','dates.mjs','records-chart.mjs','tooltip-preferences.mjs','volume-format.mjs'].map(async (name)=>
+const browserScripts = new Map(await Promise.all(['onboarding.mjs','charts.mjs','dates.mjs','records-chart.mjs','tooltip-preferences.mjs','volume-format.mjs','axis-scale.mjs'].map(async (name)=>
   ['/'+name,await readFile(new URL('./'+name,import.meta.url))])));
 function page(response, content, status = 200, welcome = false) {
   response.writeHead(status, { 'Content-Type': 'text/html; charset=utf-8' });
@@ -265,13 +265,13 @@ main:has(.pbi-shell)>details { padding:0 1rem 1rem; }
 .record-tooltip .routine-context tr[data-match] td:first-child { box-shadow:inset 3px 0 #4dd8c7; }
 @media (max-width:680px) { .record-tooltip .routine-context :is(th,td) { padding:.25rem .3rem; } }
 .overview-muscle-track { display:flex; align-items:center; border-right:1px solid #29384f; background:repeating-linear-gradient(to right,#29384f 0 1px,transparent 1px var(--step)); }
-.overview-muscle-track i { height:10px; background:#659bff; }
+.overview-muscle-track i { height:10px; background:#659bff; width:calc(var(--value) / var(--axis-high) * 100%); }
 .overview-muscle-row[data-highlight="muted"] .overview-muscle-track i { opacity:.38; }
 .overview-muscle-row[data-highlight="selected"] span { color:#e7fbf9; font-weight:650; }
 .overview-muscle-row[data-highlight="selected"] .overview-muscle-track i { background:#4dd8c7; }
 .overview-muscle-row:focus-visible { outline:1px solid #659bff; outline-offset:-1px; }
 .overview-muscle-axis { position:relative; margin:4px 8px 0 78px; height:16px; }
-.overview-muscle-axis span { position:absolute; transform:translateX(-50%); }
+.overview-muscle-axis span { position:absolute; transform:translateX(-50%); white-space:nowrap; }
 .muscle-progression { margin-top:10px; }
 .muscle-progression-row { display:grid; grid-template-columns:68px minmax(12px,1fr) 101px; gap:8px; align-items:center; text-align:left; width:100%; min-height:27px; padding:3px 6px; color:#e7edf7; background:transparent; font-size:12px; --progression-color:#a0b1c9; }
 .muscle-progression-row:is(:hover,:focus-visible,[data-highlight]) { background:#20334d; }
@@ -432,9 +432,9 @@ main:has(.pbi-shell)>details { padding:0 1rem 1rem; }
 .habits-routine:hover,.habits-day:hover { box-shadow:inset 0 0 0 1px #8aa7cd; }
 .habits-routine:focus-visible,.habits-day:focus-visible { outline:2px solid #659bff; outline-offset:-2px; }
 .habits-routine-track { display:flex; align-items:center; border-right:1px solid #29384f; background:repeating-linear-gradient(to right,#29384f 0 1px,transparent 1px var(--step)); }
-.habits-routine-track i { height:10px; background:#4dd8c7; }
+.habits-routine-track i { height:10px; background:#4dd8c7; width:calc(var(--value) / var(--axis-high) * 100%); }
 .habits-routine-axis { position:relative; margin:3px 8px 0 46%; height:16px; }
-.habits-routine-axis span { position:absolute; transform:translateX(-50%); }
+.habits-routine-axis span { position:absolute; transform:translateX(-50%); white-space:nowrap; }
 .pbi-view-routines .pbi-title h2,.pbi-view-history .pbi-title h2 { font-size:26px; }
 .pbi-view-heatmaps .pbi-card .pbi-callout { height:38px; font-size:29px; }
 .pbi-nav[aria-disabled="true"] { opacity:.75; cursor:default; }

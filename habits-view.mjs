@@ -2,6 +2,7 @@ import { formatDate, formatMonthRange, nextPeriod, periodStart } from './dates.m
 import { analyticalTooltip, detailAttributes, previewCount, workoutDetail } from './tooltip-content.mjs';
 import { formatVolume } from './volume-format.mjs';
 import { kpiPeriod } from './kpi-info.mjs';
+import { barAxis } from './axis-scale.mjs';
 
 export const habitsMethods = new Map([
   ['Training calendar','Shows workout counts on each date under the current filters, three calendar months at a time. Gray means none, blue means one, teal means two or more, and blank dates fall outside the selected range. Colours encode activity counts. The latest months in the selected dates appear first. Previous and Next move three months through the selected dates and Latest returns to the most recent months. Navigation changes only this calendar: the selected dates, KPIs and other charts stay the same. Applying new dates returns the calendar to its latest months.'],
@@ -116,9 +117,8 @@ export function trainingHabits(input, helpers) {
   const filtering = selectedRoutine!=null || Boolean(input.muscle);
   const routines = routineCounts(scope);
   const peak = routines[0]?.count ?? 0;
-  const tick = peak >= 12 ? 10 : peak >= 5 ? 2 : 1;
-  const scale = Math.max(tick,Math.ceil(peak/tick)*tick);
-  const routineChart = routines.length ? `<div class="habits-routines">
+  const scale = barAxis(peak);
+  const routineChart = routines.length ? `<div class="habits-routines" ${scale.scope}>
 <div class="habits-routine-scroll">${routines.map(({key,label,count,sessions})=>{
   const stats = metrics(sessions);
   const compact = label+' · '+count+(count===1?' workout':' workouts');
@@ -130,9 +130,9 @@ export function trainingHabits(input, helpers) {
   const selected = (selectedRoutine==null || key===selectedRoutine) && sessions.some(muscleScope);
   const emphasis = !filtering ? '' : selected ? ' data-context-selected aria-current="true"' : ' data-context-muted';
   return `<button type="button" class="habits-routine"${emphasis} ${detailAttributes(explorer(label,kpiPeriod(start,end),sessions),escape)} ${trigger(compact,details)}>
-<span>${escape(label)}</span><span class="habits-routine-track" aria-hidden="true" style="--step:${100*tick/scale}%"><i style="width:${100*count/scale}%"></i></span></button>`;
+<span>${escape(label)}</span><span class="habits-routine-track" aria-hidden="true"><i ${scale.bar(count)}></i></span></button>`;
 }).join('')}</div>
-<div class="habits-routine-axis">${Array.from({length:scale/tick+1},(_,i)=>`<span style="left:${100*i*tick/scale}%">${i*tick}</span>`).join('')}</div></div>` : '';
+${scale.axis('habits-routine-axis')}</div>` : '';
   const recentDays = recent==null?null:new Set(recent.map(({day})=>day)).size;
   return { activeRate:active.size/weeks.length, activeWeeks:active.size, totalWeeks:weeks.length, streak, longest,
     currentStreak:streakDetails(streak,week(end)),longestStreak:streakDetails(longest,longestEnd),

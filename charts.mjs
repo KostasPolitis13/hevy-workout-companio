@@ -1,6 +1,7 @@
 import { chartDate, formatDate } from './dates.mjs';
 import { bindRecordBars } from './records-chart.mjs';
 import { formatVolume } from './volume-format.mjs';
+import { axisFormatter, fitTicks } from './axis-scale.mjs';
 import { chartHasDetail, detailState, enabledDetailCount, readDetailPreferences, saveDetailPreferences, toggleDetail } from './tooltip-preferences.mjs';
 
 const format = new Intl.NumberFormat('en', { maximumFractionDigits: 2 });
@@ -44,20 +45,28 @@ function draw(canvas) {
   const maximum = Math.max(...values);
   const minimum = mode === 'line' ? Math.min(...values) : 0;
   const range = maximum - minimum || Math.max(maximum * .1, 1);
-  const step = 10 ** Math.floor(Math.log10(range / 4));
-  const suggested = [1, 2, 2.5, 5, 10].map((n) => n * step).find((n) => n >= range / 4);
   const axis = sessions ? exerciseAxis(minimum,maximum,['reps','sets','exercises'].includes(unit.trim())) : null;
-  const tick = habitsWeekdays ? 20 : habitsWeeks ? suggested * 2 : mode === 'columns' && presentation ? Math.max(1, maximum >= 20 && maximum <= 30 ? 10 : suggested) : suggested;
-  const low = axis?.low ?? (area ? Math.max(0, minimum - range * .06) : Math.floor(minimum / tick) * tick);
-  const high = axis?.high ?? (
-    presentation ? Math.max(maximum * 1.06, low + tick) : Math.max(Math.ceil(maximum / tick) * tick, low + tick));
-  const axisLabel = (value) => (volume&&unit.trim()==='kg'?formatVolume(value,''):(axis?.format??format).format(value)) + (area ? unit : habitsWeekdays ? '%' : '');
-  const widestTick = Math.max(...(axis?.values??[high]).map((value)=>ctx.measureText(axisLabel(value)).width));
-  const left = presentation ? Math.max(area ? 36 : 24,widestTick+9) :
-    Math.max(34, ctx.measureText(format.format(high)).width + 13);
-  const right = width - (presentation ? 1 : 12);
   const top = presentation ? 8 : 14;
   const bottom = height - (compact ? 5 : habitsWeeks ? 26 : sessions ? 42 : presentation ? 20 : 33);
+  // Value axes use shared 1-2-5 steps fitted to the plot height (about 26 px per label); percentages keep 20-point steps.
+  const floor = area ? Math.max(0, minimum - range * .06) : minimum;
+  const integer = !volume && values.every(Number.isInteger);
+  const fitted = fitTicks({min:floor,max:presentation?maximum*1.06:maximum,length:bottom-top,labelSize:()=>12,gap:14,
+    maxTarget:6,integer});
+  const tick = habitsWeekdays ? 20 : fitted.step;
+  const low = axis?.low ?? (area ? floor : Math.floor(minimum / tick) * tick);
+  const high = axis?.high ?? (
+    presentation ? Math.max(maximum * 1.06, low + tick) : Math.max(Math.ceil(maximum / tick) * tick, low + tick));
+  // Large counts and volumes use compact labels (1.5K, 15K); exact values stay in tooltips and explorers.
+  const compactLabel = habitsWeekdays || axis ? null : axisFormatter(high, volume ? 10000 : 1000);
+  const axisLabel = (value) => (axis ? axis.format.format(value) : habitsWeekdays ? format.format(value)
+    : high >= (volume ? 10000 : 1000) ? compactLabel(value) : volume&&unit.trim()==='kg' ? formatVolume(value,'') : format.format(value))
+    + (area ? unit : habitsWeekdays ? '%' : '');
+  const firstTick = Math.ceil(low/tick)*tick;
+  const ticks = axis?.values ?? Array.from({length:Math.max(0,1+Math.floor((high-firstTick)/tick+1e-8))},(_,i)=>+(firstTick+i*tick).toPrecision(12));
+  const widestTick = Math.max(...ticks.map((value)=>ctx.measureText(axisLabel(value)).width));
+  const left = presentation ? Math.max(area ? 36 : 24,widestTick+9) : Math.max(34, widestTick + 13);
+  const right = width - (presentation ? 1 : 12);
   const y = (value) => bottom - ((value - low) / (high - low)) * (bottom - top);
   const cell = (right - left) / points.length;
   const daySpan = dateAxis ? points.at(-1).day-points[0].day : 0;
@@ -68,8 +77,6 @@ function draw(canvas) {
     : left + cell * (index + .5);
   const hit = [];
   ctx.textAlign = 'right';
-  const firstTick = Math.ceil(low/tick)*tick;
-  const ticks = axis?.values ?? Array.from({length:Math.max(0,1+Math.floor((high-firstTick)/tick+1e-8))},(_,i)=>firstTick+i*tick);
   for (const value of ticks) {
     const lineY = y(value);
     ctx.fillStyle = palette.text;
@@ -185,9 +192,35 @@ function draw(canvas) {
   instances.set(canvas, { hit, unit });
 }
 
+// Server-rendered bar charts start from a desktop scale; refit it to the measured axis width so labels never overlap.
+const measure = document.createElement('canvas').getContext('2d');
+function fitBarAxis(axis) {
+  const scope = axis.closest('[data-axis-scope]');
+  const length = axis.clientWidth;
+  if (!scope || !length) return;
+  measure.font = getComputedStyle(axis).font;
+  const label = (ticks) => axisFormatter(ticks.high);
+  const ticks = fitTicks({max:Number(axis.dataset.axisMax),length,integer:axis.hasAttribute('data-axis-integer'),gap:10,
+    labelSize:(value,scale)=>measure.measureText(label(scale)(value)).width});
+  scope.style.setProperty('--axis-high',ticks.high);
+  scope.style.setProperty('--step',100*ticks.step/ticks.high+'%');
+  axis.replaceChildren(...ticks.values.map((value)=>{
+    const span = document.createElement('span');
+    span.style.left = 100*value/ticks.high+'%';
+    span.textContent = label(ticks)(value);
+    return span;
+  }));
+}
+
+// Module scope keeps the observer alive for the page's lifetime.
+const axisObserver = new ResizeObserver((entries) => {
+  for (const { target } of entries) fitBarAxis(target);
+});
+
 function bindCharts(root) {
   syncDetailControls();
   bindChartTooltips(root);
+  for (const axis of root.querySelectorAll('[data-adaptive-axis]')) axisObserver.observe(axis);
   const observer = new ResizeObserver((entries) => {
     for (const { target } of entries) draw(target);
   });
